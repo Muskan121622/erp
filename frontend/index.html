@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP PO System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .sidebar { height: 100vh; background-color: #343a40; color: white; padding-top: 20px; }
+        .sidebar a { color: white; text-decoration: none; display: block; padding: 10px 20px; }
+        .sidebar a:hover { background-color: #495057; }
+        .content { padding: 20px; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div id="login-section" class="container mt-5 text-center">
+        <h2>Login to ERP System</h2>
+        <button class="btn btn-primary mt-3" onclick="mockLogin()">Login with Google (Mock OAuth)</button>
+    </div>
+
+    <div id="app-section" class="container-fluid hidden">
+        <div class="row">
+            <nav class="col-md-2 d-none d-md-block sidebar">
+                <h4 class="text-center">ERP System</h4>
+                <p class="text-center small" id="user-display"></p>
+                <hr>
+                <a href="#" onclick="showSection('dashboard')">Dashboard</a>
+                <a href="#" onclick="showSection('vendors')">Vendors</a>
+                <a href="#" onclick="showSection('products')">Products</a>
+                <a href="#" onclick="showSection('create-po')">Create PO</a>
+                <hr>
+                <a href="#" onclick="logout()" class="text-danger">Logout</a>
+            </nav>
+            <main class="col-md-10 ms-sm-auto px-md-4 content">
+                
+                <div id="dashboard" class="d-none">
+                    <h2>Purchase Orders Dashboard</h2>
+                    <table class="table table-striped mt-3" id="po-table">
+                        <thead>
+                            <tr><th>Ref No</th><th>Vendor ID</th><th>Total Amount</th><th>Status</th><th>Date</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div id="vendors" class="d-none">
+                    <h2>Vendors</h2>
+                    <button class="btn btn-sm btn-success mb-2" onclick="showVendorForm()">Add Vendor</button>
+                    <div id="vendor-form" class="d-none mb-3 border p-3 bg-white">
+                        <form onsubmit="submitVendor(event)">
+                            <input type="text" id="v-name" class="form-control mb-2" placeholder="Name" required>
+                            <input type="text" id="v-contact" class="form-control mb-2" placeholder="Contact" required>
+                            <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="hideForm('vendor-form')">Cancel</button>
+                        </form>
+                    </div>
+                    <table class="table table-striped" id="vendor-table">
+                        <thead>
+                            <tr><th>ID</th><th>Name</th><th>Contact</th><th>Rating</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div id="products" class="d-none">
+                    <h2>Products</h2>
+                    <button class="btn btn-sm btn-success mb-2" onclick="showProductForm()">Add Product</button>
+                    <div id="product-form" class="d-none mb-3 border p-3 bg-white">
+                        <form onsubmit="submitProduct(event)">
+                            <input type="text" id="p-name" class="form-control mb-2" placeholder="Product Name" required>
+                            <input type="text" id="p-sku" class="form-control mb-2" placeholder="SKU" required>
+                            <input type="number" step="0.01" id="p-price" class="form-control mb-2" placeholder="Unit Price" required>
+                            <input type="number" id="p-stock" class="form-control mb-2" placeholder="Stock Level">
+                            <input type="text" id="p-category" class="form-control mb-2" placeholder="Category" required>
+                            <button type="button" class="btn btn-info btn-sm mb-2" onclick="generateDescription()">AI Auto-Describe</button>
+                            <textarea id="p-desc" class="form-control mb-2" placeholder="Description"></textarea>
+                            <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="hideForm('product-form')">Cancel</button>
+                        </form>
+                    </div>
+                    <table class="table table-striped" id="product-table">
+                        <thead>
+                            <tr><th>ID</th><th>SKU</th><th>Name</th><th>Price</th><th>Stock</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div id="create-po" class="d-none">
+                    <h2>Create New Purchase Order</h2>
+                    <form id="po-form" class="mt-3" onsubmit="submitPO(event)">
+                        <div class="mb-3">
+                            <label class="form-label">Vendor</label>
+                            <select class="form-select" id="po-vendor-select" required></select>
+                        </div>
+                        <h4>Items</h4>
+                        <table class="table" id="items-table">
+                            <thead>
+                                <tr><th>Product</th><th>Quantity</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="po-items-body"></tbody>
+                        </table>
+                        <button type="button" class="btn btn-secondary btn-sm mb-3" onclick="addPORow()">+ Add Item Row</button>
+                        <br>
+                        <button type="submit" class="btn btn-primary">Submit Purchase Order</button>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
